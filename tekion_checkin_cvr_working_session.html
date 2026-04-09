@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Touchpoint System — Working Session Pre-Read</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap');
+
+  :root {
+    --green-dark: #1a5c38;
+    --green-light: #22a455;
+    --charcoal: #1e1e1e;
+    --body-text: #2c2c2c;
+    --bg-light: #f5f5f5;
+    --amber: #f4a820;
+    --amber-bg: #fff8e1;
+    --amber-dark: #a06800;
+    --blue-bg: #e8edf5;
+    --blue-dark: #1a3a5c;
+    --checkin-color: #1a5c38;
+    --checkin-bg: #e8f5ee;
+    --cvr-color: #1a3a5c;
+    --cvr-bg: #e8edf5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #ebebeb;
+    color: var(--body-text);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 18px rgba(0,0,0,0.10);
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--green-dark);
+    padding: 48px 52px 40px;
+    color: #fff;
+  }
+  .cover .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 32px;
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .cover .sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.80);
+    margin-bottom: 28px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.70);
+  }
+  .cover-meta span strong { color: #fff; display: block; font-size: 14px; margin-bottom: 2px; }
+
+  /* BODY */
+  .body { padding: 48px 52px; }
+
+  /* PURPOSE BLOCK */
+  .purpose {
+    background: var(--bg-light);
+    border-left: 4px solid var(--green-light);
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    border-radius: 0 4px 4px 0;
+  }
+  .purpose p { font-size: 14.5px; color: var(--body-text); }
+
+  /* SECTION HEADERS */
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--green-dark);
+  }
+  h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 24px 0 10px;
+  }
+  section { margin-bottom: 44px; }
+
+  /* TOUCHPOINT COMPARISON */
+  .touchpoint-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .touchpoint-card {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .touchpoint-header {
+    padding: 14px 18px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+  }
+  .touchpoint-header.checkin {
+    background: var(--checkin-color);
+    color: #fff;
+  }
+  .touchpoint-header.cvr {
+    background: var(--cvr-color);
+    color: #fff;
+  }
+  .touchpoint-header .type-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .touchpoint-body {
+    padding: 16px 18px;
+    background: #fff;
+  }
+  .touchpoint-row {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13.5px;
+  }
+  .touchpoint-row:last-child { border-bottom: none; }
+  .touchpoint-row .row-label {
+    font-weight: 600;
+    color: #555;
+    min-width: 90px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-top: 2px;
+  }
+  .touchpoint-row .row-val {
+    color: var(--body-text);
+  }
+
+  /* CADENCE MODEL */
+  .cadence-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 13.5px;
+  }
+  .cadence-table thead tr { background: var(--green-dark); color: #fff; }
+  .cadence-table thead th {
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .cadence-table tbody tr:nth-child(even) { background: var(--bg-light); }
+  .cadence-table tbody tr:nth-child(odd) { background: #fff; }
+  .cadence-table tbody td {
+    padding: 12px 14px;
+    vertical-align: top;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .tier-label {
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .tier-label.t1 { color: #a05000; }
+  .tier-label.t2 { color: var(--green-dark); }
+  .tier-label.t3 { color: var(--cvr-color); }
+  .tier-label.t4 { color: #6a0dad; }
+  .cadence-note { font-size: 12px; color: #777; margin-top: 3px; }
+  .freq-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 20px;
+    margin-right: 4px;
+  }
+  .freq-checkin { background: var(--checkin-bg); color: var(--checkin-color); }
+  .freq-cvr { background: var(--cvr-bg); color: var(--cvr-color); }
+
+  /* WHAT / NOT WHAT */
+  .not-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .not-card {
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 13.5px;
+  }
+  .not-card .not-header {
+    padding: 10px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .not-card.is .not-header { background: #e8f5ee; color: var(--checkin-color); }
+  .not-card.not .not-header { background: #fdecea; color: #b71c1c; }
+  .not-card ul {
+    list-style: none;
+    padding: 12px 16px;
+    border: 1px solid #eee;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+  }
+  .not-card ul li {
+    padding: 5px 0;
+    border-bottom: 1px solid #f5f5f5;
+    color: var(--body-text);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .not-card ul li:last-child { border-bottom: none; }
+  .not-card.is ul li::before { content: "✓"; color: var(--green-light); font-weight: 700; flex-shrink: 0; }
+  .not-card.not ul li::before { content: "✗"; color: #e53935; font-weight: 700; flex-shrink: 0; }
+
+  /* STRESS TEST QUESTIONS */
+  .question-set { margin-top: 16px; }
+  .question-group { margin-bottom: 22px; }
+  .question-group .qg-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .question-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 14px;
+    color: var(--body-text);
+  }
+  .question-item:last-child { border-bottom: none; }
+  .q-num {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    background: var(--green-dark);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .q-text { flex: 1; line-height: 1.5; }
+  .q-probe { font-size: 12.5px; color: #777; margin-top: 4px; font-style: italic; }
+
+  /* WATCHOUT */
+  .watchout {
+    background: var(--amber-bg);
+    border-left: 4px solid var(--amber);
+    padding: 16px 20px;
+    margin-top: 14px;
+    border-radius: 0 4px 4px 0;
+  }
+  .watchout .wo-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--amber-dark);
+    margin-bottom: 6px;
+  }
+  .watchout p { font-size: 13.5px; color: var(--body-text); }
+
+  /* OUTCOMES */
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .outcome-card {
+    background: var(--bg-light);
+    border-top: 3px solid var(--green-light);
+    padding: 16px 18px;
+    border-radius: 0 0 4px 4px;
+  }
+  .outcome-card .oc-icon { font-size: 20px; margin-bottom: 8px; }
+  .outcome-card strong { display: block; font-size: 13.5px; color: var(--charcoal); margin-bottom: 5px; }
+  .outcome-card p { font-size: 13px; color: #555; }
+
+  /* FACILITATOR NOTE */
+  .facilitator-note {
+    background: var(--blue-bg);
+    border-left: 4px solid #3a6fc4;
+    padding: 16px 20px;
+    margin-top: 14px;
+    border-radius: 0 4px 4px 0;
+  }
+  .facilitator-note .fn-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--blue-dark);
+    margin-bottom: 6px;
+  }
+  .facilitator-note p { font-size: 13.5px; color: var(--body-text); }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    font-size: 12px;
+    padding: 18px;
+    letter-spacing: 0.5px;
+  }
+  footer strong { color: rgba(255,255,255,0.85); }
+
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; margin: 0; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="label">BP Learning Solutions &nbsp;|&nbsp; Tekion Corp. Engagement &nbsp;|&nbsp; Phase 1 Workshop</div>
+    <h1>The Customer Touchpoint System</h1>
+    <div class="sub">Working Session Pre-Read &nbsp;·&nbsp; Customer Value Check-In and Customer Value Review</div>
+    <div class="cover-meta">
+      <span><strong>Session</strong>Day 2 Working Session</span>
+      <span><strong>Audience</strong>CS Leadership Team</span>
+      <span><strong>Format</strong>Structured Discussion + Calibration</span>
+      <span><strong>Output</strong>Agreed cadence model and touchpoint definitions</span>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- PURPOSE -->
+    <div class="purpose">
+      <p>This pre-read introduces the proposed Customer Touchpoint System — the two structured interactions that connect CVMs to their dealer accounts on a regular basis. The goal is not to hand you a finished model. It is to give you enough structure to react to, stress test against your dealer reality, and shape into something your teams will actually operate. You are the calibration mechanism in this session.</p>
+    </div>
+
+    <!-- SECTION 1: THE SYSTEM -->
+    <section>
+      <h2>How the Two Touchpoints Fit Together</h2>
+      <p style="margin-top: 12px; font-size: 14.5px;">The Customer Value Check-In and the Customer Value Review are not the same conversation at different intensities. They serve different purposes, require different preparation, and produce different outputs. Both are CVM-owned. Together they form the operating rhythm of a proactive customer relationship.</p>
+
+      <div class="touchpoint-grid">
+
+        <div class="touchpoint-card">
+          <div class="touchpoint-header checkin">
+            <span class="type-label">Touchpoint 1</span>
+            Customer Value Check-In
+          </div>
+          <div class="touchpoint-body">
+            <div class="touchpoint-row">
+              <div class="row-label">Purpose</div>
+              <div class="row-val">Maintain relationship continuity, surface signals early, and keep the CVP current between formal reviews</div>
+            </div>
+            <div class="touchpoint-row">
+              <div class="row-label">Format</div>
+              <div class="row-val">Conversational — phone, video, or brief on-site visit</div>
+            </div>
+            <div class="touchpoint-row">
+              <div class="row-label">Duration</div>
+              <div class="row-val">20–30 minutes</div>
+            </div>
+            <div class="touchpoint-row">
+              <div class="row-label">Prep required</div>
+              <div class="row-val">Light — review open items and recent signals before the call</div>
+            </div>
+            <div class="touchpoint-row">
+              <div class="row-label">Output</div>
+              <div class="row-val">Updated notes in the CVP; flagged risks or opportunities surfaced to manager if needed</div>
+            </div>
+            <div class="touchpoint-row">
+              <div class="row-label">Owner</div>
+              <div class="row-val">CVM initiates and leads</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="touchpoint-card">
+          <div class="touchpoint-header cvr">
+            <span class="type-label">Touchpoint 2</span>
+            Customer Value Review
+          </div>
+          <div class="touchpoint-body">
+            <div class="touchpoint-row">
+              <div class="row-label">Purpose</div>
+              <div class="row-val">Structured business conversation that documents progress, surfaces value realized, and aligns on next priorities</div>
+            </div>
+            <div class="touchpoint-row">
+              <div class="row-label">Format</div>
+              <div class="row-val">Prepared meeting with agenda — ideally in-person or video with senior dealer contact</div>
+            </div>
+            <div class="touchpoint-row">
+              <div class="row-label">Duration</div>
+              <div class="row-val">60–90 minutes</div>
+            </div>
+            <div class="touchpoint-row">
+              <div class="row-label">Prep required</div>
+              <div class="row-val">Significant — CVP reviewed, adoption data from CVA, outcomes documented, agenda sent in advance</div>
+            </div>
+            <div class="touchpoint-row">
+              <div class="row-label">Output</div>
+              <div class="row-val">CVR record with agreed next steps, updated CVP, and renewal/risk signal documented</div>
+            </div>
+            <div class="touchpoint-row">
+              <div class="row-label">Owner</div>
+              <div class="row-val">CVM leads; CVA contributes adoption data and maturity assessment</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="watchout" style="margin-top: 20px;">
+        <div class="wo-label">The distinction that matters</div>
+        <p>The Check-In is a conversation. The CVR is an event. If a CVM is running a CVR without preparation and a documented output, it is a Check-In with a longer time block. If a Check-In turns into a 90-minute business review, something in the cadence design is off. The difference must be structural, not just tonal — or CVMs will collapse the two into one.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WHAT IT IS / IS NOT -->
+    <section>
+      <h2>What Each Touchpoint Is — and Is Not</h2>
+      <p style="margin-top: 12px; font-size: 14px; color: #555;">These boundaries exist to protect the integrity of both touchpoints. Without them, the Check-In becomes a catch-all and the CVR loses its purpose.</p>
+
+      <h3>Customer Value Check-In</h3>
+      <div class="not-grid">
+        <div class="not-card is">
+          <div class="not-header">This is a Check-In when it...</div>
+          <ul>
+            <li>Opens with the dealer's current priorities, not Tekion's agenda</li>
+            <li>Confirms things are on track or surfaces something that isn't</li>
+            <li>Updates the CVM on personnel changes, upcoming events, or mood shifts</li>
+            <li>Ends with the CVP refreshed and any flags documented</li>
+            <li>Feels like a trusted touchpoint, not a compliance call</li>
+          </ul>
+        </div>
+        <div class="not-card not">
+          <div class="not-header">This is not a Check-In when it...</div>
+          <ul>
+            <li>Requires the dealer to review a deck or prepared data</li>
+            <li>Covers adoption metrics or maturity tier movement in depth</li>
+            <li>Is used to handle an escalation or resolve a ticket</li>
+            <li>Replaces a CVR that hasn't happened yet</li>
+            <li>Has no clear reason to occur beyond filling the calendar slot</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Customer Value Review</h3>
+      <div class="not-grid">
+        <div class="not-card is">
+          <div class="not-header">This is a CVR when it...</div>
+          <ul>
+            <li>Has a confirmed agenda sent to the dealer at least 5 business days prior</li>
+            <li>Includes documented outcomes tied to the CVP goals</li>
+            <li>Incorporates CVA-sourced adoption and maturity data</li>
+            <li>Involves a senior dealer contact — GM, DP, or department head</li>
+            <li>Ends with documented next steps and a signed-off CVP update</li>
+          </ul>
+        </div>
+        <div class="not-card not">
+          <div class="not-header">This is not a CVR when it...</div>
+          <ul>
+            <li>Happens without preparation because the calendar said so</li>
+            <li>Is attended only by a day-to-day user with no decision authority</li>
+            <li>Covers primarily support history or open tickets</li>
+            <li>Produces no documented output or follow-up record</li>
+            <li>Is structured and named the same regardless of the dealer's maturity tier</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CADENCE MODEL -->
+    <section>
+      <h2>Draft Cadence Model by Dealer Maturity Tier</h2>
+      <p style="margin-top: 12px; font-size: 14.5px;">This is a proposed starting point — not a final answer. The right cadence is the one your teams can sustain and your dealers will engage with. That calibration happens in this session.</p>
+
+      <div class="facilitator-note">
+        <div class="fn-label">How to read this table</div>
+        <p>Cadence is tied to the Dealer Maturity Model established on Day 1. A Tier 1 dealer needs more relationship investment and less formal review. A Tier 3 or Tier 4 dealer is ready for — and expects — a structured business conversation. One standard cadence applied to all accounts ignores the reality of where each dealer is.</p>
+      </div>
+
+      <table class="cadence-table" style="margin-top: 20px;">
+        <thead>
+          <tr>
+            <th>Maturity Tier</th>
+            <th>Dealer Profile</th>
+            <th>Check-In Frequency</th>
+            <th>CVR Frequency</th>
+            <th>Rationale</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tier-label t1">Tier 1</span><div class="cadence-note">Getting started</div></td>
+            <td style="font-size: 13px;">Limited adoption, reactive relationship, no CVP baseline yet established</td>
+            <td><span class="freq-badge freq-checkin">Monthly</span></td>
+            <td><span class="freq-badge freq-cvr">Quarterly</span><div class="cadence-note">Light format — establish baseline, not measure outcomes</div></td>
+            <td style="font-size: 13px;">High-touch relationship investment. CVR at this tier is about setting the foundation, not demonstrating ROI that isn't there yet.</td>
+          </tr>
+          <tr>
+            <td><span class="tier-label t2">Tier 2</span><div class="cadence-note">Building momentum</div></td>
+            <td style="font-size: 13px;">Active adoption in primary modules, CVP in place, early outcome data emerging</td>
+            <td><span class="freq-badge freq-checkin">Monthly</span></td>
+            <td><span class="freq-badge freq-cvr">Quarterly</span><div class="cadence-note">Full CVR format — outcomes now documentable</div></td>
+            <td style="font-size: 13px;">Check-In cadence holds; CVR becomes more substantive as data and outcomes mature. CVA involvement increases at this tier.</td>
+          </tr>
+          <tr>
+            <td><span class="tier-label t3">Tier 3</span><div class="cadence-note">Realizing value</div></td>
+            <td style="font-size: 13px;">Multi-module adoption, documented ROI, strong executive relationship</td>
+            <td><span class="freq-badge freq-checkin">Bi-monthly</span></td>
+            <td><span class="freq-badge freq-cvr">Quarterly</span><div class="cadence-note">Strategic CVR — future state and expansion focus</div></td>
+            <td style="font-size: 13px;">Relationship is stable. Fewer Check-Ins needed; CVR shifts from proving value to planning the next horizon. Expansion conversation begins here.</td>
+          </tr>
+          <tr>
+            <td><span class="tier-label t4">Tier 4</span><div class="cadence-note">Strategic partner</div></td>
+            <td style="font-size: 13px;">Full platform adoption, Tekion embedded in dealer operations, executive co-planning</td>
+            <td><span class="freq-badge freq-checkin">Bi-monthly</span></td>
+            <td><span class="freq-badge freq-cvr">Semi-annual</span><div class="cadence-note">Executive alignment — strategic roadmap and co-investment</div></td>
+            <td style="font-size: 13px;">CVR at this tier is a leadership-level conversation, not an adoption check. The relationship manages itself between formal sessions.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="watchout" style="margin-top: 20px;">
+        <div class="wo-label">Design assumption to pressure-test</div>
+        <p>This model assumes CVM account load is distributed in a way that allows differentiated cadence. If a CVM is managing 40+ accounts across all four tiers, monthly Check-Ins on Tier 1 and 2 accounts simultaneously is not operationally realistic. Account ratio and tier distribution is a variable this leadership team needs to address before cadence becomes a standard.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: STRESS TEST QUESTIONS -->
+    <section>
+      <h2>Working Session: Stress-Test Questions</h2>
+      <p style="margin-top: 12px; font-size: 14.5px;">These are the questions that will drive the working session. Each one is designed to surface a real constraint, a missing assumption, or a calibration point. There are no right answers in the room — there are only your answers, and they shape the model your teams will operate.</p>
+
+      <div class="question-set">
+
+        <div class="question-group">
+          <div class="qg-label">On the Check-In</div>
+
+          <div class="question-item">
+            <div class="q-num">1</div>
+            <div class="q-text">
+              What would make a dealer actually pick up the phone or join a Check-In call — and what would make them ignore it?
+              <div class="q-probe">Probe: Is the Check-In positioned as something the dealer values, or something Tekion needs? How do we frame it so they want it?</div>
+            </div>
+          </div>
+
+          <div class="question-item">
+            <div class="q-num">2</div>
+            <div class="q-text">
+              How many accounts can a CVM realistically maintain on a monthly Check-In cadence — given their current book of business?
+              <div class="q-probe">Probe: If the answer is "not all of them," what's the triage logic? Does that match the maturity tier model, or is it something else?</div>
+            </div>
+          </div>
+
+          <div class="question-item">
+            <div class="q-num">3</div>
+            <div class="q-text">
+              What's the risk if a CVM skips a Check-In on a Tier 1 account — and what signals tell us one was overdue?
+              <div class="q-probe">Probe: How do managers currently know when a relationship is going cold? Does any system flag it today?</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="question-group">
+          <div class="qg-label">On the Customer Value Review</div>
+
+          <div class="question-item">
+            <div class="q-num">4</div>
+            <div class="q-text">
+              At Tier 1, what does a CVR actually look like when there's no ROI data yet and adoption is limited? What's the honest conversation a CVM can have?
+              <div class="q-probe">Probe: Is a quarterly CVR at Tier 1 even realistic — or does it set up a conversation that has nothing to say? Should the cadence or the format change at that tier?</div>
+            </div>
+          </div>
+
+          <div class="question-item">
+            <div class="q-num">5</div>
+            <div class="q-text">
+              Who needs to be in the room — on the dealer side — for a CVR to have teeth? And how easy is that to arrange?
+              <div class="q-probe">Probe: If the GM or DP won't show up, does the CVR still happen? What's the fallback, and does that fallback become the norm?</div>
+            </div>
+          </div>
+
+          <div class="question-item">
+            <div class="q-num">6</div>
+            <div class="q-text">
+              What data does a CVM need from the CVA to run a credible CVR — and is that data currently available?
+              <div class="q-probe">Probe: If the CVA doesn't have clean adoption data yet, how does the CVM fill that gap? What's the minimum viable CVR in the near term?</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="question-group">
+          <div class="qg-label">On cadence as a system</div>
+
+          <div class="question-item">
+            <div class="q-num">7</div>
+            <div class="q-text">
+              Where does this cadence model break in the India context? What's different about how the Virtual Value Assistance team maintains dealer relationships at scale?
+              <div class="q-probe">Probe: Is a Check-In the right touchpoint structure for scaled accounts, or do we need a different model entirely for that segment?</div>
+            </div>
+          </div>
+
+          <div class="question-item">
+            <div class="q-num">8</div>
+            <div class="q-text">
+              How does a manager know if the cadence is being executed — and how do they coach when it isn't?
+              <div class="q-probe">Probe: What does "good" look like in the data? If there's no visibility into Check-In and CVR completion, the cadence is aspirational, not operational.</div>
+            </div>
+          </div>
+
+          <div class="question-item">
+            <div class="q-num">9</div>
+            <div class="q-text">
+              Is there a dealer tier or account type where this whole model doesn't fit — where neither a Check-In nor a CVR is the right move?
+              <div class="q-probe">Probe: Think about your most difficult accounts and your highest-performing ones. Does the cadence model serve both? Where does it need an exception?</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5: SESSION OUTCOMES -->
+    <section>
+      <h2>What This Session Produces</h2>
+
+      <div class="outcomes-grid">
+        <div class="outcome-card">
+          <div class="oc-icon">📋</div>
+          <strong>Agreed definitions</strong>
+          <p>The leadership team aligns on what a Check-In is, what a CVR is, and where the boundary sits. Common language before Phase 2 enablement.</p>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-icon">📅</div>
+          <strong>Calibrated cadence</strong>
+          <p>The tier-based frequency model is stress-tested and adjusted to reflect operational reality — account load, data availability, and dealer behavior.</p>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-icon">🔧</div>
+          <strong>Template design inputs</strong>
+          <p>Leadership feedback on Check-In and CVR structure becomes the design brief for the Phase 2 templates. The team that shapes them will use them.</p>
+        </div>
+      </div>
+
+      <div class="facilitator-note" style="margin-top: 20px;">
+        <div class="fn-label">Facilitator note</div>
+        <p>The CVR template will be produced as a Phase 2 deliverable — after this session, not before it. The inputs from this working session are what make the template credible and usable. If this session surfaces a constraint or gap that changes the cadence model, that's the session working as designed. Capture it, own it, and build from it.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <strong>BP Learning Solutions</strong> &nbsp;·&nbsp; Tekion Corp. Customer Value Transformation &nbsp;·&nbsp; Phase 1 Leadership Workshop &nbsp;·&nbsp; bp-learningsolutions.com
+  </footer>
+
+</div>
+</body>
+</html>
